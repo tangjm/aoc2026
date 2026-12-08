@@ -1,5 +1,10 @@
-package io.github.tangjm;
+package com.aoc.tangjm;
 
+import java.io.BufferedReader;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
+import java.io.IOException;
+import java.io.Reader;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -9,7 +14,27 @@ import java.util.PriorityQueue;
 import java.util.Queue;
 
 public class Day1 {
-    public void partOne(int[] input) {
+    String file;
+
+    public Day1(String file) {
+        this.file = file;
+    }
+
+    public void answer() throws FileNotFoundException {
+        List<String> input = new ArrayList<>();
+        Reader fReader = new FileReader(file);
+        try (BufferedReader reader = new BufferedReader(fReader)) {
+            String line = null;
+            while ((line = reader.readLine()) != null) {
+                input.add(line);
+            }
+        } catch (IOException e) {
+            System.out.println(e);
+            return;
+        }
+
+        int[] inputArr = input.stream().mapToInt(line -> Integer.parseInt(line.trim())).toArray();
+
         int[] inputTest = new int[] {
                 57,
                 57,
@@ -34,24 +59,30 @@ public class Day1 {
                 76
         };
 
-        int testcase = Arrays
-                .stream(this.kMostFrequent(inputTest, 3))
-                .reduce(1, (a, b) -> a * b);
-        int answer = Arrays
-                .stream(this.kMostFrequent(input, 3))
-                .reduce(1, (a, b) -> a * b);
+        if (System.getenv("TEST") != null) {
+            int testcase = Arrays
+                    .stream(this.kMostFrequent(inputTest, 3))
+                    .reduce(1, (a, b) -> a * b);
+            int testcase2 = Arrays
+                    .stream(this.kLeastFrequent(inputTest, 3))
+                    .reduce(1, (a, b) -> a * b);
 
-        System.out.println("part one: testcase " + testcase);
-        System.out.println("part one: " + answer);
+            System.out.println("part one: testcase " + testcase);
+            System.out.println("part two: testcase " + testcase2);
+        } else {
 
-        int testcase2 = Arrays
-                .stream(this.kLeastFrequent(inputTest, 3))
-                .reduce(1, (a, b) -> a * b);
-        int answer2 = Arrays
-                .stream(this.kLeastFrequent(input, 3))
-                .reduce(1, (a, b) -> a * b);
-        System.out.println("part two: testcase " + testcase2);
-        System.out.println("part two: " + answer2);
+            int answer = Arrays
+                    .stream(this.kMostFrequent(inputArr, 3))
+                    .reduce(1, (a, b) -> a * b);
+
+            System.out.println("part one: " + answer);
+
+            int answer2 = Arrays
+                    .stream(this.kLeastFrequent(inputArr, 3))
+                    .reduce(1, (a, b) -> a * b);
+
+            System.out.println("part two: " + answer2);
+        }
     }
 
     private int[] kMostFrequent(int[] ids, int k) {
