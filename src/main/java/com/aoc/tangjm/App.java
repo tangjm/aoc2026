@@ -32,6 +32,12 @@ public class App {
                 day3.partOne();
                 day3.partTwo();
                 break;
+            case 4: 
+                String inputDay4 = "src/main/resources/day4"; 
+                Day4 day4 = new Day4(inputDay4); 
+                day4.partOne();
+                day4.partTwo();
+                break;
             default:
                 System.out.println(String.format("Invalid CLI args[0]: %s", args[0]));
                 return;
